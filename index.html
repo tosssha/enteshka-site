@@ -116,6 +116,7 @@ Object.assign(DICT,{"Почему так": "Неге бұлай", "Справк�
 DICT["Загружаем вопросы..."]="Сұрақтар жүктелуде...";
 DICT["Не удалось загрузить вопросы"]="Сұрақтарды жүктеу мүмкін болмады";
 DICT["Повторить"]="Қайталау";
+DICT=Object.assign({"Аватарка": "Аватар", "Случайная": "Кездейсоқ", "Сохранить": "Сақтау", "Сохраняем...": "Сақталуда...", "Отмена": "Болдырмау", "Аватарка сохранена": "Аватар сақталды", "Сменить аватарку": "Аватарды ауыстыру", "Имя и фамилия": "Аты-жөні", "Имя сохранено": "Аты сақталды", "Введите имя": "Атыңызды енгізіңіз", "Новый пароль": "Жаңа құпиясөз", "Текущий пароль": "Қазіргі құпиясөз", "Новый пароль ещё раз": "Жаңа құпиясөзді қайталаңыз", "Введите текущий пароль": "Қазіргі құпиясөзді енгізіңіз", "Пароль изменён": "Құпиясөз өзгертілді", "Неверный пароль": "Құпиясөз қате", "Сбросить статистику?": "Статистиканы өшіру керек пе?", "История тестов, серия дней, слабые темы и список ошибок обнулятся. Вернуть их не получится. Подписка останется.": "Тест тарихы, күндер сериясы, әлсіз тақырыптар мен қателер тізімі өшеді. Оларды қайтару мүмкін емес. Жазылым сақталады.", "Сбросить": "Өшіру", "Статистика сброшена": "Статистика өшірілді", "Удалить аккаунт?": "Аккаунтты жою керек пе?", "Удалятся профиль, статистика и вход. Вернуть их не получится.": "Профиль, статистика және кіру мүмкіндігі жойылады. Оларды қайтару мүмкін емес.", "У тебя активна подписка.": "Сенде белсенді жазылым бар.", "Она пропадёт вместе с аккаунтом.": "Ол аккаунтпен бірге жойылады.", "Google попросит подтвердить, что это ты.": "Google бұл сен екеніңді растауды сұрайды.", "Пароль от аккаунта": "Аккаунт құпиясөзі", "Понимаю, что аккаунт удалится навсегда": "Аккаунттың біржола жойылатынын түсінемін", "Удалить навсегда": "Біржола жою", "Введите пароль": "Құпиясөзді енгізіңіз", "Поставьте галочку, чтобы продолжить": "Жалғастыру үшін белгі қойыңыз", "Аккаунт удалён": "Аккаунт жойылды", "Это другой аккаунт Google": "Бұл басқа Google аккаунты", "Не получилось сохранить. Проверьте интернет и попробуйте ещё раз": "Сақтау мүмкін болмады. Интернетті тексеріп, қайталап көріңіз", "Настройки": "Баптаулар", "Барсёнок в разных образах": "Барыс түрлі бейнеде", "Сменить": "Ауыстыру", "Изменить": "Өзгерту", "Минимум 6 символов": "Кемінде 6 таңба", "Вход": "Кіру", "Через Google, пароль не нужен": "Google арқылы, құпиясөз қажет емес", "Язык": "Тіл", "Тема оформления": "Безендіру тақырыбы", "Сбросить статистику": "Статистиканы өшіру", "Начать с чистого листа": "Басынан бастау", "Выйти": "Шығу", "Удалить аккаунт": "Аккаунтты жою", "Навсегда, вместе со статистикой": "Біржола, статистикамен бірге", "Удалить": "Жою", "Закрыть": "Жабу", "Пароль": "Құпиясөз", "Имя": "Аты", "Фамилия": "Тегі"},DICT);
 DICT["Не удалось загрузить вопросы. Проверьте интернет и попробуйте ещё раз."]="Сұрақтарды жүктеу мүмкін болмады. Интернетті тексеріп, қайталап көріңіз.";
 function apply(){
   mark();setTitle();
@@ -744,6 +745,29 @@ html.auth-pending #landing,html.auth-pending #app,html.auth-pending #adminPage{d
 html.auth-pending #splash{display:flex}
 #splash i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(201,168,76,.25);border-top-color:#c9a84c;animation:splin .8s linear infinite}
 @keyframes splin{to{transform:rotate(360deg)}}
+
+/* аватарки и настройки */
+.user-avatar,.prof-av{overflow:hidden;padding:0}.user-avatar svg,.prof-av svg,.av-opt svg,.av-big svg{display:block;width:100%;height:100%}
+.av-edit{position:relative;border:0;background:none;padding:0;cursor:pointer;flex-shrink:0;border-radius:50%}.av-edit .prof-av{width:92px;height:92px}
+.av-edit i{position:absolute;right:-2px;bottom:-2px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:var(--on-blue);display:grid;place-items:center;border:3px solid var(--paper)}.av-edit i svg{width:15px;height:15px}
+.prof-head{flex-wrap:wrap}.prof-head>div{min-width:0}.prof-name{overflow-wrap:anywhere}
+.set-gear,.set-b{font-family:inherit;font-weight:800;font-size:.95rem;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer}
+.set-gear:hover,.set-b:hover,.set-row button.go:hover{border-color:var(--blue)}
+.set-list{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.set-row{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:62px;border-bottom:1px solid var(--line)}.set-row:last-child{border-bottom:0}
+.set-row>div:first-child{flex:1;min-width:0}.set-row b{display:block;font-weight:800}.set-row small{display:block;color:var(--muted);font-size:.86rem;overflow-wrap:anywhere}
+.set-row button.go{font-family:inherit;font-weight:800;font-size:.88rem;border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer;flex-shrink:0}
+.set-row button.go.red{color:var(--red)}.set-row .lang-sw,.set-row .theme-sw{display:inline-flex!important;flex-shrink:0;margin:0}
+.set-btns{display:flex;gap:10px;margin-top:18px}.set-btns .set-b{flex:1}.set-b.main{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}.set-b.danger{background:var(--red);border-color:var(--red);color:var(--paper)}.set-b:disabled{opacity:.6;cursor:default}
+.av-big{width:124px;height:124px;border-radius:50%;overflow:hidden;margin:6px auto 16px}
+.av-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.av-opt{border:0;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;aspect-ratio:1;background:none;outline:3px solid transparent;outline-offset:2px}.av-opt.on{outline-color:var(--blue)}.av-opt:focus-visible{outline-color:var(--ink)}
+
+.set-warn{border:1.5px solid var(--red);border-radius:12px;padding:12px 14px;margin:12px 0}.set-check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;cursor:pointer}.set-check input{width:20px;height:20px;flex-shrink:0;margin:1px 0 0}
+#setBody .field{margin-top:12px}
+.set-toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,30px);background:var(--ink);color:var(--paper);font-weight:800;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:300;max-width:90vw;text-align:center}.set-toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:350px){.weak-btn{padding:8px!important;font-size:.76rem!important}.app-nav .theme-sw{display:none}.app-nav{padding-left:10px!important;padding-right:10px!important}}
+@media(max-width:480px){.set-gear{width:100%}.set-row{padding:12px}}
+@media(prefers-reduced-motion:reduce){.set-toast{transition:none}}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -761,7 +785,7 @@ html.auth-pending #splash{display:flex}
 <body>
 <div id="splash"><i></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="bars" viewBox="-14 0 264 285"><g stroke="#26304A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<symbol id="avb" overflow="visible"><path d="M54 42C46 18 62 8 76 16c8 5 14 14 16 24zM186 42c8-24-8-34-22-26-8 5-14 14-16 24z" fill="#E3E9F1"/><path d="M64 34c-3-10 4-13 9-9M176 34c3-10-4-13-9-9" fill="none" stroke="#FF9E9E" stroke-width="6"/><path d="M46 120c0-42 34-66 74-66s74 24 74 66-32 62-74 62-74-20-74-62z" fill="#F4F7FB"/><path d="M170 72c16 14 24 30 24 48 0 40-30 60-70 62 34-14 58-52 46-110z" fill="#D7DFEB" stroke="none"/><path d="M62 128c6-3 9 3 5 7M61 146c6-1 8 5 3 8M178 128c-6-3-9 3-5 7M179 146c-6-1-8 5-3 8" fill="none" stroke="#8492AD" stroke-width="5"/><path d="M104 103c-1-6 7-7 8-2M117 108c0-6 8-6 8 0M131 101c1-5 9-4 8 2M70 112c1-5 8-5 8 0M162 112c0-5 7-5 8 0" fill="none" stroke="#8492AD" stroke-width="5"/><path d="M88 150c0-14 64-14 64 0 0 26-64 26-64 0z" fill="#fff" stroke="none"/><circle cx="74" cy="146" r="9" fill="#FFB8B8" stroke="none"/><circle cx="166" cy="146" r="9" fill="#FFB8B8" stroke="none"/><path d="M98 66c2 8 8 8 10 1M130 66c2 8 8 8 10 1M115 76c1 8 9 8 10 0" fill="none" stroke="#8492AD" stroke-width="5"/></symbol><symbol id="avn" overflow="visible"><path d="M112 143h16c2 0 3 2 2 4l-7 7c-2 2-4 2-6 0l-7-7c-1-2 0-4 2-4z" fill="#FF8C8C" stroke-width="4"/><path d="M80 152l-20 3M81 160l-18 8M160 152l20 3M159 160l18 8" fill="none" stroke-width="3"/></symbol><symbol id="bars" viewBox="-14 0 264 285"><g stroke="#26304A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
 <path d="M166 252c48 14 78-14 68-50-7-24-38-20-35 2 2 14 14 12 10 24-3 9-22 6-42-2z" fill="#E3E9F1"/><path d="M199 257l4-19M224 243l-13-14M234 214l-20-1" fill="none" stroke="#8492AD" stroke-width="8"/>
 <path d="M66 268c-10-62 8-108 54-108s66 46 56 108z" fill="#2B9BD8"/><path d="M144 166c26 14 38 56 32 102h-22c4-44 0-80-10-102z" fill="#1C7DB6" stroke="none"/>
 <path d="M98 268c-4-44 2-94 22-94s28 50 24 94z" fill="#fff"/><path d="M96 262c-3-38 0-66 8-82M146 262c3-38 0-66-8-82" fill="none" stroke="#FFC53D" stroke-width="7"/>
@@ -960,6 +984,7 @@ function step(ts){if(!t0)t0=ts+500;var k=Math.min(Math.max((ts-t0)/1400,0),1),e=
 requestAnimationFrame(step)})})();
 </script>
 <!-- MODAL -->
+<div class="modal-overlay" id="setOverlay" onclick="if(event.target===this)setClose()"><div class="modal-box" role="dialog" aria-modal="true"><button class="modal-close" onclick="setClose()" aria-label="Закрыть">×</button><div id="setBody"></div></div></div><div class="set-toast" id="setToast" role="status"></div>
 <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal()">×</button>
@@ -1016,7 +1041,7 @@ requestAnimationFrame(step)})})();
     <div class="nav-right">
 <div class="lang-sw" role="group" aria-label="Язык"><button class="lang-opt" data-l="ru">РУС</button><button class="lang-opt" data-l="kk">ҚАЗ</button></div><div class="theme-sw" role="group" aria-label="Тема оформления"><button class="theme-opt" data-t="light" title="Светлая тема" aria-label="Светлая тема"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="theme-opt" data-t="dark" title="Тёмная тема" aria-label="Тёмная тема"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
       <div class="sub-status" id="subStatus">— Нет подписки</div>
-      <div class="user-avatar" id="userAv" onclick="goPage('prof')">АС</div>
+      <div class="user-avatar" id="userAv" onclick="goPage('prof')"></div>
     </div>
   </nav>
 
@@ -1214,12 +1239,13 @@ requestAnimationFrame(step)})})();
 
         <!-- Header -->
         <div class="prof-head">
-          <div class="prof-av" id="profAv">АС</div>
+          <button type="button" class="av-edit" onclick="openAv()" aria-label="Сменить аватарку"><div class="prof-av" id="profAv"></div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></i></button>
           <div style="flex:1;">
             <div class="prof-name" id="profName">Имя Фамилия</div>
             <div class="prof-login" id="profLogin">@login</div>
             <div class="prof-badge unpaid" id="profBadge">— Подписка не активна</div>
           </div>
+          <button type="button" class="set-gear" onclick="document.getElementById('setSec').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})">Настройки</button>
         </div>
 
         <!-- Buy/Active sub block -->
@@ -1274,7 +1300,21 @@ requestAnimationFrame(step)})})();
           </div>
         </div>
 
-        <button onclick="doLogout()" style="display:block;width:100%;padding:12px;border-radius:9px;border:1px solid rgba(231,76,60,0.3);background:transparent;color:var(--red);font-family:'Nunito',sans-serif;font-size:0.82rem;cursor:pointer;margin-top:4px;">Выйти из аккаунта</button>
+        <!-- Settings -->
+        <div class="prof-section" id="setSec">
+          <div class="prof-sec-title">Настройки</div>
+          <div class="set-list">
+            <div class="set-row"><div><b>Аватарка</b><small>Барсёнок в разных образах</small></div><button type="button" class="go" onclick="openAv()">Сменить</button></div>
+            <div class="set-row"><div><b>Имя и фамилия</b><small id="setName"></small></div><button type="button" class="go" onclick="openName()">Изменить</button></div>
+            <div class="set-row" id="setPassRow"><div><b>Пароль</b><small>Минимум 6 символов</small></div><button type="button" class="go" onclick="openPass()">Изменить</button></div>
+            <div class="set-row hidden" id="setGoogleRow"><div><b>Вход</b><small>Через Google, пароль не нужен</small></div></div>
+            <div class="set-row"><div><b>Язык</b></div><div class="lang-sw" role="group" aria-label="Язык"><button class="lang-opt" data-l="ru">РУС</button><button class="lang-opt" data-l="kk">ҚАЗ</button></div></div>
+            <div class="set-row"><div><b>Тема оформления</b></div><div class="theme-sw" role="group" aria-label="Тема оформления"><button class="theme-opt" data-t="light" title="Светлая тема" aria-label="Светлая тема"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="theme-opt" data-t="dark" title="Тёмная тема" aria-label="Тёмная тема"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div>
+            <div class="set-row"><div><b>Сбросить статистику</b><small>Начать с чистого листа</small></div><button type="button" class="go" onclick="openReset()">Сбросить</button></div>
+            <div class="set-row"><div><b>Выйти из аккаунта</b></div><button type="button" class="go" onclick="doLogout()">Выйти</button></div>
+            <div class="set-row"><div><b>Удалить аккаунт</b><small>Навсегда, вместе со статистикой</small></div><button type="button" class="go red" onclick="openDel()">Удалить</button></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1584,6 +1624,160 @@ function doLogout(){CUR=null;clearQuestions();try{localStorage.removeItem('ENT_W
 // ════════════════════════
 // APP UI
 // ════════════════════════
+// ════════════════════════
+// АВАТАРКИ И НАСТРОЙКИ ПРОФИЛЯ
+// ════════════════════════
+const AVP={
+ eye:'<g stroke="none"><ellipse cx="93" cy="124" rx="11" ry="14" fill="#26304A"/><ellipse cx="147" cy="124" rx="11" ry="14" fill="#26304A"/><g fill="#fff"><circle cx="97" cy="118" r="5"/><circle cx="151" cy="118" r="5"/><circle cx="89" cy="130" r="2.5"/><circle cx="143" cy="130" r="2.5"/></g></g>',
+ smile:'<path d="M106 155c5 8 14 6 14-1 0 7 9 9 14 1" fill="none"/>',
+ joyE:'<path d="M81 128c3-14 21-14 24 0M135 128c3-14 21-14 24 0" fill="none" stroke-width="6"/>',
+ open:'<path d="M102 153h36c0 26-36 26-36 0z" fill="#B8323A"/><path d="M111 168c4-6 14-6 18 0-4 5-14 5-18 0z" fill="#FF9E9E" stroke="none"/>',
+ wink:'<g stroke="none"><ellipse cx="93" cy="124" rx="11" ry="14" fill="#26304A"/><circle cx="97" cy="118" r="5" fill="#fff"/></g><path d="M135 126c6-8 18-8 24 0" fill="none" stroke-width="6"/>',
+ sleep:'<path d="M81 122c3 12 21 12 24 0M135 122c3 12 21 12 24 0" fill="none" stroke-width="6"/>',
+ star:'<path d="M93 106l6 12 13 2-10 9 3 14-12-7-12 7 3-14-10-9 13-2zM147 106l6 12 13 2-10 9 3 14-12-7-12 7 3-14-10-9 13-2z" fill="#FFC53D" stroke-width="4"/>',
+ angry:'<g stroke="none" fill="#26304A"><ellipse cx="93" cy="127" rx="10" ry="12"/><ellipse cx="147" cy="127" rx="10" ry="12"/><g fill="#fff"><circle cx="96" cy="122" r="4.5"/><circle cx="150" cy="122" r="4.5"/></g></g><path d="M78 106l24 9M162 106l-24 9" fill="none" stroke-width="6"/>',
+ lash:'<path d="M80 114l-9-7M78 123l-10-2M160 114l9-7M162 123l10-2" fill="none" stroke-width="4"/>'
+};
+const AVE={norm:AVP.eye+AVP.smile,joy:AVP.joyE+AVP.open,wink:AVP.wink+AVP.smile,sleep:AVP.sleep+'<ellipse cx="120" cy="161" rx="7" ry="5" fill="#B8323A"/>',star:AVP.star+AVP.open,angry:AVP.angry+AVP.smile,girl:AVP.eye+AVP.lash+AVP.smile};
+// [фон, одежда, лицо, что на голове]
+const AVS={
+ b1:['#FFD56B','#2B9BD8','norm','<path d="M54 82c-20 12-26 46-18 76 14 8 30-2 30-20 0-20-4-40-12-56zM186 82c20 12 26 46 18 76-14 8-30-2-30-20 0-20 4-40 12-56z" fill="#C2733B"/><path d="M66 76c0-46 24-62 54-62s54 16 54 62z" fill="#2B9BD8"/><path d="M120 52V36M120 36c0-13-20-14-20-3 0 8 10 7 10 1M120 36c0-13 20-14 20-3 0 8-10 7-10 1" fill="none" stroke="#FFC53D"/><path d="M42 84c-8-24 8-34 24-29 34-12 74-12 108 0 16-5 32 5 24 29-3 17-15 18-28 14-32-9-68-9-100 0-13 4-25 3-28-14z" fill="#D98A4C"/>'],
+ b2:['#9ADBA8','#E5503F','joy',''],
+ b3:['#C9B2F0','#7A3FA0','norm','<path d="M70 82L110 8q10-12 20 0l40 74z" fill="#FFF6DF"/><path d="M120 24v42M120 42c-14-14-22 2-10 8M120 42c14-14 22 2 10 8" fill="none" stroke="#D99A1C"/><path d="M48 90c-8-22 8-30 20-25 32-9 72-9 104 0 12-5 28 3 20 25-4 14-16 12-25 8-30-7-64-7-94 0-9 4-21 6-25-8z" fill="#6E4630"/><circle cx="120" cy="80" r="9" fill="#E5503F"/>'],
+ b4:['#F3A296','#3A4A78','angry','<path d="M120 30V8" stroke-width="8"/><path d="M120 10c16-10 26 4 42-4-4 16-26 20-42 14z" fill="#E5503F"/><path d="M52 98c-4-54 26-74 68-74s72 20 68 74c-42-12-94-12-136 0z" fill="#B9C3D2"/><path d="M148 32c24 10 36 32 38 62l-26-4c0-24-3-44-12-58z" fill="#93A0B5" stroke="none"/><path d="M52 98c42-12 94-12 136 0" fill="none" stroke="#FFC53D" stroke-width="9"/><path d="M114 88h12v32h-12z" fill="#B9C3D2"/>'],
+ b5:['#26305E','#F07A2E','joy','<circle cx="120" cy="106" r="98" fill="rgba(190,226,250,.2)" stroke="#26304A" stroke-width="20"/><circle cx="120" cy="106" r="98" fill="none" stroke="#F4F7FB" stroke-width="11"/><path d="M58 66c10-16 24-26 40-32" fill="none" stroke="#fff" stroke-width="9"/>'],
+ b6:['#8AD6FF','#FFC53D','smile','<path d="M64 108h48c4 26-6 36-22 36s-28-12-26-36zM128 108h48c2 24-10 36-26 36s-26-10-22-36z" fill="#26304A"/><path d="M112 114q8-6 16 0M64 112l-18-6M176 112l18-6" fill="none" stroke-width="7"/><path d="M76 116l10 16M140 116l10 16" stroke="#8AD6FF" stroke-width="5"/>'],
+ b7:['#FFE3A8','#26304A','norm','<circle cx="93" cy="124" r="22" fill="rgba(255,255,255,.35)"/><circle cx="147" cy="124" r="22" fill="rgba(255,255,255,.35)"/><path d="M115 122h10" fill="none"/><path d="M70 66c0 16 0 20 2 24 30-10 66-10 96 0 2-4 2-8 2-24z" fill="#26304A"/><path d="M120 18L30 50l90 32 90-32z" fill="#3A4A78"/><path d="M120 50l66 12v34" fill="none" stroke="#FFC53D"/><circle cx="186" cy="100" r="7" fill="#FFC53D"/>'],
+ b8:['#BFE3CB','#D9483B','wink','<path d="M60 82c2-52 50-74 92-60 30 10 44 32 50 62-12-4-20-14-26-24-4 10-8 18-14 24z" fill="#D9483B"/><circle cx="202" cy="92" r="15" fill="#fff"/><path d="M46 92c-8-20 8-30 20-25 34-10 74-10 108 0 12-5 28 5 20 25-4 14-16 12-25 8-32-8-66-8-98 0-9 4-21 6-25-8z" fill="#fff"/>'],
+ b9:['#F9C6D3','#7A3FA0','joy','<path d="M38 118C34 48 76 22 120 22s86 26 82 96" fill="none" stroke-width="20"/><path d="M38 118C34 48 76 22 120 22s86 26 82 96" fill="none" stroke="#E5503F" stroke-width="10"/><rect x="20" y="98" width="34" height="54" rx="14" fill="#26304A"/><rect x="186" y="98" width="34" height="54" rx="14" fill="#26304A"/><path d="M30 112v26M210 112v26" stroke="#FFC53D"/>'],
+ b10:['#3B3C8C','#8AD6FF','sleep','<path d="M58 86c0-46 34-66 74-60 38 6 58 36 64 78-22-4-34-16-44-28z" fill="#8AD6FF"/><path d="M86 42l12 40M124 28l10 46" stroke="#2B9BD8" fill="none" stroke-width="8"/><circle cx="198" cy="112" r="14" fill="#FFF6DF"/><path d="M48 90c-6-18 8-26 20-22 30-8 56-8 88 2 10 6 8 24-4 24-28-6-54-6-82 2-10 3-20 4-22-6z" fill="#FFF6DF"/><path d="M178 30h18l-18 20h18M204 8h12l-12 14h12" fill="none" stroke="#FFF6DF"/>'],
+ b11:['#DCEBFA','#2FA4B8','norm','<circle cx="120" cy="18" r="16" fill="#fff"/><path d="M60 84c0-44 26-58 60-58s60 14 60 58z" fill="#2FA4B8"/><path d="M74 62l12-12 12 12 12-12 12 12 12-12 12 12 12-12 10 10" fill="none" stroke="#FFF6DF"/><path d="M50 74h140c8 0 8 24 0 24H50c-8 0-8-24 0-24z" fill="#FFF6DF"/><path d="M70 76v20M90 76v20M110 76v20M130 76v20M150 76v20M170 76v20" stroke="#B9C9DA" stroke-width="4"/><path d="M56 176c36 16 92 16 128 0l4 20c-40 18-96 18-136 0z" fill="#E5503F"/>'],
+ b12:['#FF9A5C','#2E7D4A','star','<path d="M62 82l-8-58 36 26 30-42 30 42 36-26-8 58z" fill="#FFC53D"/><path d="M62 82c36-10 80-10 116 0" fill="none" stroke="#E09A10" stroke-width="8"/><circle cx="120" cy="56" r="9" fill="#E5503F"/><circle cx="84" cy="62" r="6" fill="#2B9BD8"/><circle cx="156" cy="62" r="6" fill="#2B9BD8"/>'],
+ b13:['#B5E0C0','#B8862B','norm','<path d="M58 88C66 50 98 44 108 4h24c10 40 42 46 50 84z" fill="#FFC53D"/><path d="M50 88h140v16H50z" fill="#E09A10"/><path d="M100 44l20-14 20 14M88 66l32-18 32 18" fill="none" stroke="#B87400"/><path d="M50 100c-12 18-12 42-6 60l16-8c-2-16-2-34 4-50zM190 100c12 18 12 42 6 60l-16-8c2-16 2-34-4-50z" fill="#FFC53D"/>'],
+ b14:['#F7B7C8','#C2476B','girl','<path d="M78 80L106 6h28l28 74z" fill="#E5503F"/><path d="M120 24l9 12-9 12-9-12zM102 58l5 6-5 6-5-6zM138 58l5 6-5 6-5-6z" fill="#FFC53D" stroke-width="3"/><path d="M58 92c0-16 28-24 62-24s62 8 62 24c-36-10-88-10-124 0z" fill="#FFC53D"/><circle cx="86" cy="84" r="4" fill="#fff" stroke-width="3"/><circle cx="120" cy="80" r="4" fill="#fff" stroke-width="3"/><circle cx="154" cy="84" r="4" fill="#fff" stroke-width="3"/><path d="M58 94c-12 24-14 52-10 78M182 94c12 24 14 52 10 78" fill="none" stroke="#FFF6DF" stroke-width="9"/>'],
+ b15:['#CFEFF7','#FF9AB5','girl','<path d="M166 58c-20-26-44-20-38 0 4 14 24 14 38 0zM166 58c20-26 44-20 38 0-4 14-24 14-38 0z" fill="#E5503F"/><circle cx="166" cy="58" r="9" fill="#FFC53D"/>'],
+ b16:['#F2DDB0','#3A3F5E','wink','<path d="M44 78c-10-34 34-58 84-52 46 4 74 28 62 52-10 20-40 8-72 10-30 2-66 10-74-10z" fill="#B8323A"/><path d="M128 26l6-14" stroke-width="8"/><path d="M62 84c34-10 80-12 116-4" fill="none" stroke="#7E1E26" stroke-width="8"/>']
+};
+AVE.smile=AVP.smile;
+const AVK=Object.keys(AVS);
+function avOf(u){
+  if(!u)return 'b1';
+  if(AVS[u.avatar])return u.avatar;
+  let h=7;for(const c of String(u.uid||u.login||''))h=(h*31+c.charCodeAt(0))>>>0;
+  return AVK[h%AVK.length];
+}
+function avSvg(k){
+  const a=AVS[k]||AVS.b1;
+  return '<svg viewBox="10 -12 220 220" aria-hidden="true"><rect x="10" y="-12" width="220" height="220" fill="'+a[0]+'"/><g stroke="#26304A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M28 222c4-40 42-52 92-52s88 12 92 52z" fill="'+a[1]+'"/><use href="#avb"/>'+(k==='b5'?AVE[a[2]]+'<use href="#avn"/>'+a[3]:AVE[a[2]]+'<use href="#avn"/>'+a[3])+'</g></svg>';
+}
+function drawAv(){const s=avSvg(avOf(CUR));document.getElementById('userAv').innerHTML=s;document.getElementById('profAv').innerHTML=s;}
+
+function setToast(t,bad){
+  const el=document.getElementById('setToast');el.textContent=t;el.classList.toggle('bad',!!bad);el.classList.add('on');
+  clearTimeout(setToast.t);setToast.t=setTimeout(()=>el.classList.remove('on'),3200);
+}
+function setOpen(html){document.getElementById('setBody').innerHTML=html;document.getElementById('setOverlay').classList.add('open');const f=document.querySelector('#setBody input');if(f&&matchMedia('(hover:hover)').matches)f.focus();}
+function setClose(){document.getElementById('setOverlay').classList.remove('open');document.getElementById('setBody').innerHTML='';}
+function isGoogle(){const u=AUTH.currentUser;return !!(u&&u.providerData.some(x=>x.providerId==='google.com'));}
+async function saveProf(patch){await fbPatch('/profiles/'+CUR.uid,patch);Object.assign(CUR,patch);applyUI();renderSet();}
+async function setRun(btn,fn){
+  const t=btn.textContent;btn.disabled=true;btn.textContent='Сохраняем...';
+  try{await fn();}catch(e){const m=setMsg(e);if(m)showErr('setErr',m);}
+  finally{if(btn.isConnected){btn.disabled=false;btn.textContent=t;}}
+}
+function setMsg(e){
+  const c=(e&&e.code)||'';
+  if(LEG_OK.includes(c))return 'Неверный пароль';
+  if(c==='auth/user-mismatch')return 'Это другой аккаунт Google';
+  if(c.indexOf('auth/')===0)return authMsg(e);
+  return 'Не получилось сохранить. Проверьте интернет и попробуйте ещё раз';
+}
+const setErr='<div class="err-box" id="setErr" style="display:none"></div>';
+
+// аватарка
+let avPick='';
+function openAv(){
+  avPick=avOf(CUR);
+  setOpen('<div class="modal-title">Аватарка</div><div class="av-big" id="avBig">'+avSvg(avPick)+'</div><div class="av-grid">'+AVK.map(k=>'<button type="button" class="av-opt" data-k="'+k+'" aria-label="Аватарка" onclick="pickAv(\''+k+'\')">'+avSvg(k)+'</button>').join('')+'</div>'+setErr+'<div class="set-btns"><button class="set-b" onclick="rndAv()">Случайная</button><button class="set-b main" onclick="saveAv(this)">Сохранить</button></div>');
+  pickAv(avPick);
+}
+function pickAv(k){avPick=k;document.getElementById('avBig').innerHTML=avSvg(k);document.querySelectorAll('.av-opt').forEach(b=>{b.classList.toggle('on',b.dataset.k===k);b.setAttribute('aria-pressed',b.dataset.k===k);});}
+function rndAv(){const r=AVK.filter(k=>k!==avPick);pickAv(r[Math.floor(Math.random()*r.length)]);}
+function saveAv(b){setRun(b,async()=>{await saveProf({avatar:avPick});setClose();setToast('Аватарка сохранена');});}
+
+// имя
+function openName(){
+  setOpen('<div class="modal-title">Имя и фамилия</div><div class="field"><label for="sName">Имя</label><input id="sName" maxlength="30" autocomplete="given-name"></div><div class="field"><label for="sSur">Фамилия</label><input id="sSur" maxlength="30" autocomplete="family-name"></div>'+setErr+'<div class="set-btns"><button class="set-b" onclick="setClose()">Отмена</button><button class="set-b main" onclick="saveName(this)">Сохранить</button></div>');
+  document.getElementById('sName').value=CUR.name||'';document.getElementById('sSur').value=CUR.sur||'';
+}
+function saveName(b){
+  const cl=id=>document.getElementById(id).value.replace(/\s+/g,' ').trim();
+  const name=cl('sName'),sur=cl('sSur');
+  if(!name)return showErr('setErr','Введите имя');
+  setRun(b,async()=>{await saveProf({name,sur});setClose();setToast('Имя сохранено');});
+}
+
+// пароль
+function openPass(){
+  setOpen('<div class="modal-title">Новый пароль</div><div class="field"><label for="sOld">Текущий пароль</label><input id="sOld" type="password" autocomplete="current-password"></div><div class="field"><label for="sNew">Новый пароль</label><input id="sNew" type="password" autocomplete="new-password"></div><div class="field"><label for="sNew2">Новый пароль ещё раз</label><input id="sNew2" type="password" autocomplete="new-password"></div>'+setErr+'<div class="set-btns"><button class="set-b" onclick="setClose()">Отмена</button><button class="set-b main" onclick="savePass(this)">Сохранить</button></div>');
+}
+function reauth(pass){
+  const u=AUTH.currentUser;
+  return isGoogle()?u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider()):u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,pass));
+}
+function savePass(b){
+  const v=id=>document.getElementById(id).value,o=v('sOld'),n=v('sNew');
+  if(!o)return showErr('setErr','Введите текущий пароль');
+  if(n.length<6)return showErr('setErr','Пароль минимум 6 символов');
+  if(n!==v('sNew2'))return showErr('setErr','Пароли не совпадают');
+  setRun(b,async()=>{await reauth(o);await AUTH.currentUser.updatePassword(n);setClose();setToast('Пароль изменён');});
+}
+
+// сброс статистики
+function openReset(){
+  setOpen('<div class="modal-title">Сбросить статистику?</div><div class="modal-desc">История тестов, серия дней, слабые темы и список ошибок обнулятся. Вернуть их не получится. Подписка останется.</div>'+setErr+'<div class="set-btns"><button class="set-b" onclick="setClose()">Отмена</button><button class="set-b danger" onclick="doReset(this)">Сбросить</button></div>');
+}
+function doReset(b){setRun(b,async()=>{
+  await fbDel('/ustats/'+CUR.uid);
+  localStorage.removeItem('ENT_STATS');localStorage.removeItem(wrongKey());wrongBadge();
+  renderProfileUI();updateHomeStats();setClose();setToast('Статистика сброшена');
+});}
+
+// удаление аккаунта
+function openDel(){
+  const g=isGoogle();
+  setOpen('<div class="modal-title">Удалить аккаунт?</div><div class="modal-desc">Удалятся профиль, статистика и вход. Вернуть их не получится.</div>'+(CUR.paid?'<div class="set-warn"><b>У тебя активна подписка.</b> <span>Она пропадёт вместе с аккаунтом.</span></div>':'')+(g?'<div class="modal-desc">Google попросит подтвердить, что это ты.</div>':'<div class="field"><label for="sDel">Пароль от аккаунта</label><input id="sDel" type="password" autocomplete="current-password"></div>')+'<label class="set-check"><input type="checkbox" id="sSure"><span>Понимаю, что аккаунт удалится навсегда</span></label>'+setErr+'<div class="set-btns"><button class="set-b" onclick="setClose()">Отмена</button><button class="set-b danger" onclick="doDel(this)">Удалить навсегда</button></div>');
+}
+function doDel(b){
+  const f=document.getElementById('sDel');
+  if(f&&!f.value)return showErr('setErr','Введите пароль');
+  if(!document.getElementById('sSure').checked)return showErr('setErr','Поставьте галочку, чтобы продолжить');
+  setRun(b,async()=>{
+    await reauth(f&&f.value);
+    const u=AUTH.currentUser,uid=CUR.uid,login=CUR.login;
+    AUTHBUSY=true;
+    try{
+      await fbDel('/ustats/'+uid);
+      // если правила базы не дают удалить профиль, стираем из него личные данные
+      try{await fbDel('/profiles/'+uid);}catch(e){await fbSet('/profiles/'+uid,{name:'Удалён',sur:'',login});}
+      try{await fbDel('/logins/'+login);}catch(e){}
+      try{await fbDel('/claims/'+uid);}catch(e){}
+      await u.delete();
+      localStorage.removeItem(wrongKey());localStorage.removeItem('ENT_DAY_'+uid);
+      setClose();doLogout();setToast('Аккаунт удалён');
+    }finally{AUTHBUSY=false;}
+  });
+}
+
+function renderSet(){
+  if(!CUR)return;
+  document.getElementById('setName').textContent=(CUR.name+' '+(CUR.sur||'')).trim();
+  const g=isGoogle();
+  document.getElementById('setPassRow').classList.toggle('hidden',g);
+  document.getElementById('setGoogleRow').classList.toggle('hidden',!g);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setClose();});
+
 function updateAppUI(){
   if(!CUR)return;
   fbGet('/subs/'+CUR.uid).then(sub=>{if(!sub)return;let paid=!!sub.paid;const d=parseRu(sub.paidUntil);if(paid&&d&&d<new Date())paid=false;CUR.paid=paid;CUR.paidUntil=sub.paidUntil||'';applyUI();});
@@ -1591,9 +1785,7 @@ function updateAppUI(){
 }
 function applyUI(){
   if(!CUR)return;
-  const ini=(CUR.name[0]||'')+(CUR.sur[0]||'');
-  document.getElementById('userAv').textContent=ini;
-  document.getElementById('profAv').textContent=ini;
+  drawAv();renderSet();
   document.getElementById('profName').textContent=CUR.name+' '+CUR.sur;
   document.getElementById('profLogin').textContent=CUR.email?CUR.email:'@'+CUR.login;
   document.getElementById('heroName').textContent=CUR.name;
@@ -1996,6 +2188,7 @@ function renderProfile(){
   renderProfileUI();
 }
 function renderProfileUI(){
+  renderSet();
   const stats=getStats();
   const hist=stats.history||[];
   
