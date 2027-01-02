@@ -2369,14 +2369,21 @@ async function revokeAccess(login){
   renderUsers();
 }
 let allUsersData = [];
+function aStr(v,n){return typeof v==='string'||typeof v==='number'?String(v).slice(0,n||80):'';}
+function aNum(v){v=typeof v==='number'||typeof v==='string'?Number(v):0;return v>0&&v<1e12?v:0;}
+function aUser(u,login,sb,st){
+  u=u&&typeof u==='object'?u:{};sb=sb&&typeof sb==='object'?sb:{};st=st&&typeof st==='object'?st:{};
+  return{name:aStr(u.name),sur:aStr(u.sur),login:aStr(login),createdAt:aStr(u.createdAt,30),regAt:aNum(u.regAt),paid:sb.paid===true,paidUntil:aStr(sb.paidUntil,20),
+    _stats:{totalTests:aNum(st.totalTests),avgScore:aNum(st.avgScore),bestScore:aNum(st.bestScore),totalTime:aNum(st.totalTime),lastTest:aStr(st.lastTest,20)}};
+}
 let currentSort = 'reg';
 async function renderUsers(){
   const list=document.getElementById('userList');
   list.innerHTML='<div style="color:var(--muted);text-align:center;padding:14px;font-size:0.8rem;">Загружаем...</div>';
   const [profiles,subs,ustats,legacy,lstats]=await Promise.all([fbGet('/profiles'),fbGet('/subs'),fbGet('/ustats'),fbGet('/users'),fbGet('/stats')]);
   const out=[];
-  Object.entries(profiles||{}).forEach(([uid,p])=>{const sb=(subs&&subs[uid])||{};out.push({name:p.name||'',sur:p.sur||'',login:p.login||'',createdAt:p.createdAt||'',regAt:+p.regAt||0,paid:!!sb.paid,paidUntil:sb.paidUntil||'',_stats:(ustats&&ustats[uid])||{}});});
-  Object.entries(legacy||{}).forEach(([lg,u])=>{out.push({name:u.name||'',sur:u.sur||'',login:u.login||lg,createdAt:u.createdAt||'',paid:!!u.paid,paidUntil:u.paidUntil||'',_stats:(lstats&&lstats[lg])||{}});});
+  Object.entries(profiles||{}).forEach(([uid,p])=>out.push(aUser(p,p&&p.login,subs&&subs[uid],ustats&&ustats[uid])));
+  Object.entries(legacy||{}).forEach(([lg,u])=>out.push(aUser(u,(u&&u.login)||lg,u,lstats&&lstats[lg])));
   if(!out.length){list.innerHTML='<div style="color:var(--muted);text-align:center;padding:14px;font-size:0.8rem;">Пользователей пока нет</div>';return;}
   allUsersData=out;
   const totalTests=out.reduce((a,u)=>a+(u._stats.totalTests||0),0);
@@ -2429,11 +2436,11 @@ function renderUserList(){
           <div class="ur-stat good">⭐ avg ${avg}</div>
           <div class="ur-stat gold">Лучший: ${best}</div>
           <div class="ur-stat sky">⏱ ${mins}</div>
-          ${last!=='—'?`<div class="ur-stat">${last}</div>`:''}
+          ${last!=='—'?`<div class="ur-stat">${esc(last)}</div>`:''}
         </div>
       </div>
       <div class="ur-badge ${u.paid?'badge-on':'badge-off'}">${u.paid?'✓ Активна':'Нет'}</div>
-      ${u.paid?`<button class="sm-btn sm-btn-red" onclick="revokeAccess('${esc(u.login)}')">Отозвать</button>`:`<button class="sm-btn sm-btn-gold" onclick="document.getElementById('aLogin').value='${esc(u.login)}'">Выдать</button>`}
+      ${u.paid?`<button class="sm-btn sm-btn-red" data-login="${esc(u.login)}" onclick="revokeAccess(this.dataset.login)">Отозвать</button>`:`<button class="sm-btn sm-btn-gold" data-login="${esc(u.login)}" onclick="document.getElementById('aLogin').value=this.dataset.login">Выдать</button>`}
     </div>`;
   }).join('');
 }
